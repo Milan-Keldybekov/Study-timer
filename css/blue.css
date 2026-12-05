@@ -1,0 +1,45 @@
+/* =========================================================
+   Blue page: misty landscape with swaying grass and birds
+   ========================================================= */
+
+/* The plain picture, shown right away (and if WebGL isn't available).
+   The animated version is drawn on top of it by js/blue-scene.js. */
+html {
+  background: #2a2c38 url("../images/blue-background.jpg") center / cover no-repeat;
+}
+
+/* both canvases fill the whole screen */
+.scene,
+.birds {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* the animated picture fades in once it has loaded */
+.scene {
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.scene.is-ready {
+  opacity: 1;
+}
+
+/* the Back button is dark here, because the sky behind it is light */
+.back-button {
+  z-index: 5;
+  color: rgba(25, 27, 38, 0.8);
+  border-color: rgba(25, 27, 38, 0.35);
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.back-button:hover,
+.back-button:focus-visible {
+  color: rgb(15, 16, 24);
+  border-color: rgba(25, 27, 38, 0.7);
+  background: rgba(255, 255, 255, 0.45);
+  box-shadow: 0 0 14px rgba(255, 255, 255, 0.5);
+}

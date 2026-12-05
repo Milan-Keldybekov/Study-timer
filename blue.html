@@ -5,14 +5,23 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Study Timer — Blue</title>
   <link rel="stylesheet" href="css/page.css">
+  <link rel="stylesheet" href="css/blue.css">
   <!-- plays the white flash only when you arrive from the sword -->
   <script src="js/arrival-flash.js"></script>
 </head>
 <body>
 
+  <!-- Landscape with grass swaying in the wind (js/blue-scene.js) -->
+  <canvas class="scene" id="scene"></canvas>
+
+  <!-- Birds flying by now and then (js/birds.js) -->
+  <canvas class="birds" id="birds"></canvas>
+
   <a class="back-button" href="index.html">&larr; Back</a>
 
   <!-- Blue page content goes here -->
 
+  <script src="js/blue-scene.js"></script>
+  <script src="js/birds.js"></script>
 </body>
 </html>
