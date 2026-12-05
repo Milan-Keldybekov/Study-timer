@@ -399,3 +399,18 @@ html {
   from { opacity: 0; }
   to   { opacity: 1; }
 }
+
+/* =========================================================
+   COMING BACK from another page (js/arrival-back.js adds
+   "arrive-back" to <html>): the sword glides in from the left
+   ========================================================= */
+html.arrive-back .stage {
+  animation: sword-arrive 1s cubic-bezier(0.22, 1.1, 0.36, 1) 0.15s both;
+}
+
+@keyframes sword-arrive {
+  from { translate: -70vw 0; opacity: 0; }
+  60%  { opacity: 1; }
+  to   { translate: 0 0; opacity: 1; }
+}
+
