@@ -1,23 +1,10 @@
 // =========================================================
-// Shared music helpers (used by the start page and the blue page).
+// Music helpers for the blue page.
 // =========================================================
 
 const MUSIC_FILES = {
-  intro: encodeURI('sounds/New Intro Cinematic in The Witcher 3 Wild Hunt - Remastered.mp3'),
   kaerMorhen: encodeURI('sounds/Kaer Morhen - Marcin Przybylowicz.mp3'),
 };
-
-// How long the intro takes to fade away (milliseconds). Shared by both pages,
-// because the fade starts on the start page and ends on the blue page.
-const INTRO_FADE_MS = 2200;
-
-// The shape of the intro's fade: p goes from 0 (start) to 1 (end), the result
-// is how much of the volume is left. Squared, so it sounds even to the ear
-// (a straight line seems to hang on and then drop off suddenly).
-function introFadeCurve(p) {
-  const left = 1 - Math.min(1, Math.max(0, p));
-  return left * left;
-}
 
 // Smoothly change a sound's volume to "target" over "ms" milliseconds,
 // then call onDone (if given). Starting a new fade cancels the old one.

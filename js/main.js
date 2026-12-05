@@ -91,7 +91,6 @@ function sheatheAndOpen(url) {
   const from = progress;
   const duration = 80 + 140 * from;                   // ms: fully drawn ≈ 0.22 s
   const startTime = performance.now();
-  IntroMusic.fadeOut();                               // the intro music starts fading away (js/intro-music.js)
 
   function step(now) {
     const t = Math.min(1, (now - startTime) / duration);
@@ -122,9 +121,6 @@ function flashAndGo(url) {
   // The new page plays the white fade only if this note exists, then deletes it,
   // so reloading that page later does NOT flash again.
   sessionStorage.setItem('flashbang', '1');
-  // just before switching, hand the music over: the blue page finishes the fade
-  // (js/blue-music.js). It dips to silence for a split second so it doesn't "pop".
-  setTimeout(() => IntroMusic.handOff(), 170);
   // once the screen is fully white, switch pages
   setTimeout(() => {
     window.location.href = url;
