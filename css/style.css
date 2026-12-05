@@ -25,11 +25,19 @@ body {
 /* The background colour goes ONLY on <html>. If <body> had a background too,
    it would be painted on top of the ash canvas (z-index: -2) and hide it. */
 html {
-  /* near-black with a few faint patches of smoky haze, like the reference video */
+  background: #0b0c0d;        /* near-black */
+}
+
+/* a few faint patches of smoky haze, like the reference video
+   (its own layer so it can fade in when you come back from another page) */
+.haze {
+  position: fixed;
+  inset: 0;
+  z-index: -3;                /* behind the ash */
+  pointer-events: none;
   background:
     radial-gradient(ellipse 45% 40% at 70% 30%, rgba(60, 50, 75, 0.18), transparent 70%),
-    radial-gradient(ellipse 50% 45% at 25% 75%, rgba(40, 55, 70, 0.16), transparent 70%),
-    #0b0c0d;
+    radial-gradient(ellipse 50% 45% at 25% 75%, rgba(40, 55, 70, 0.16), transparent 70%);
 }
 
 .ash-canvas {
@@ -402,10 +410,25 @@ html {
 
 /* =========================================================
    COMING BACK from another page (js/arrival-back.js adds
-   "arrive-back" to <html>): the sword glides in from the left
+   "arrive-back" to <html>). The screen starts black, like the
+   curtain that just came down, then things appear one by one:
+   1. the smoke and haze   2. the ash   3. the sword slides in from the left
    ========================================================= */
+html.arrive-back .haze,
+html.arrive-back .smoke {
+  animation: appear 0.5s ease-in-out 0.05s both;
+}
+
+html.arrive-back .ash-canvas {
+  animation: appear 0.5s ease-in-out 0.35s both;
+}
+
 html.arrive-back .stage {
-  animation: sword-arrive 1s cubic-bezier(0.22, 1.1, 0.36, 1) 0.15s both;
+  animation: sword-arrive 0.7s cubic-bezier(0.22, 1.1, 0.36, 1) 0.65s both;
+}
+
+@keyframes appear {
+  from { opacity: 0; }
 }
 
 @keyframes sword-arrive {
@@ -414,3 +437,8 @@ html.arrive-back .stage {
   to   { translate: 0 0; opacity: 1; }
 }
 
+/* the hint is only shown the first time you open the site
+   (js/hint-once.js adds "hint-seen" on every visit after that) */
+html.hint-seen .hint {
+  display: none;
+}

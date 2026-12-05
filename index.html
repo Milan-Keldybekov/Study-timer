@@ -13,10 +13,13 @@
   <link rel="stylesheet" href="css/style.css">
   <!-- slides the sword in when you come back from another page -->
   <script src="js/arrival-back.js"></script>
+  <!-- shows "Grab the hilt..." only the first time the site is opened -->
+  <script src="js/hint-once.js"></script>
 </head>
 <body>
 
-  <!-- Full-screen animated background: ash and embers drawn by js/ash-background.js -->
+  <!-- Full-screen background: smoky haze, then ash and embers drawn by js/ash-background.js -->
+  <div class="haze"></div>
   <canvas class="ash-canvas" id="ash-canvas"></canvas>
   <div class="vignette"></div>
 

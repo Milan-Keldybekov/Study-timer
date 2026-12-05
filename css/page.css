@@ -80,14 +80,9 @@ html.arrive-flash body::before {
   inset: 0;
   z-index: 20;                  /* above everything, including the Back button */
   pointer-events: none;
-  /* the same dark, hazy background as the start page, plus its dark edges */
-  background:
-    radial-gradient(ellipse at 40% 50%, transparent 40%, rgba(0, 0, 0, 0.65) 100%),
-    radial-gradient(ellipse 45% 40% at 70% 30%, rgba(60, 50, 75, 0.18), transparent 70%),
-    radial-gradient(ellipse 50% 45% at 25% 75%, rgba(40, 55, 70, 0.16), transparent 70%),
-    #0b0c0d;
+  background: #0b0c0d;          /* plain black: the start page then fades in smoke, ash and sword */
   box-shadow: 0 0 60px 20px rgba(0, 0, 0, 0.6);   /* soft shadow on the curtain's edge */
-  animation: curtain-down 0.75s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+  animation: curtain-down 0.5s cubic-bezier(0.65, 0, 0.35, 1) forwards;
 }
 
 @keyframes curtain-down {
