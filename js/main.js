@@ -29,8 +29,19 @@ function render() {
   stage.classList.toggle('is-drawn', progress >= 0.999);
 }
 
+// ---- Rune flare: runes blaze up, then calm back to normal ----
+const runesGlow = document.getElementById('runes-glow');
+let flaredThisDrag = false;
+
+function flareRunes() {
+  runesGlow.classList.remove('is-flaring');
+  void runesGlow.offsetWidth;              // forces the browser to notice the removal,
+  runesGlow.classList.add('is-flaring');   // so the animation restarts from the beginning
+}
+
 grip.addEventListener('pointerdown', (event) => {
   dragging = true;
+  flaredThisDrag = false;
   startX = event.clientX;
   startProgress = progress;
   grip.setPointerCapture(event.pointerId); // keep receiving moves even off the grip
@@ -42,6 +53,12 @@ grip.addEventListener('pointermove', (event) => {
   const movedPx = event.clientX - startX;
   progress = startProgress + movedPx / maxPull();
   progress = Math.min(1, Math.max(0, progress)); // keep between 0 and 1
+
+  // the moment the sword moves out (even a tiny bit), flare the runes once
+  if (!flaredThisDrag && progress > startProgress) {
+    flaredThisDrag = true;
+    flareRunes();
+  }
   render();
 });
 

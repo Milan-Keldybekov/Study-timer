@@ -193,6 +193,31 @@ html {
   50%      { filter: brightness(1.5) saturate(1.4); }
 }
 
+/* Wrapper around both rune rows (same size as the sword) */
+.runes-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* FLARE: added by JavaScript the moment the sword starts moving out.
+   Runes blaze up very bright, then fade back to their normal glow. */
+.runes-glow.is-flaring {
+  animation: rune-flare 1.6s ease-out;
+}
+
+@keyframes rune-flare {
+  0% {
+    filter: brightness(1) saturate(1) drop-shadow(0 0 0 rgba(255, 255, 255, 0));
+  }
+  12% {
+    filter: brightness(2.6) saturate(1.6) drop-shadow(0 0 calc(16 * var(--u)) rgba(255, 255, 255, 0.85));
+  }
+  100% {
+    filter: brightness(1) saturate(1) drop-shadow(0 0 0 rgba(255, 255, 255, 0));
+  }
+}
+
 /* fully drawn: runes flare up */
 .stage.is-drawn .runes {
   animation-duration: 1.6s;
