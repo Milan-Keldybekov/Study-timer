@@ -33,7 +33,8 @@ html.arrive-flash body::before {
 /* =========================================================
    BACK BUTTON (top-left corner)
    ========================================================= */
-.back-button {
+.back-button,
+.sound-button {
   position: fixed;
   top: 24px;
   left: 48px;
@@ -52,7 +53,9 @@ html.arrive-flash body::before {
 }
 
 .back-button:hover,
-.back-button:focus-visible {
+.back-button:focus-visible,
+.sound-button:hover,
+.sound-button:focus-visible {
   color: #fff;
   border-color: rgba(255, 255, 255, 0.6);
   background: rgba(255, 255, 255, 0.08);
@@ -61,7 +64,8 @@ html.arrive-flash body::before {
 }
 
 /* the arrow drawing: a line in the button's text colour */
-.back-button svg {
+.back-button svg,
+.sound-button svg {
   width: 22px;
   height: 22px;
   fill: none;
@@ -89,3 +93,18 @@ html.arrive-flash body::before {
   from { transform: translateY(-105%); }   /* starts just above the screen */
   to   { transform: translateY(0); }
 }
+
+/* =========================================================
+   SOUND BUTTON: same look as the Back button, right next to it
+   ========================================================= */
+.sound-button {
+  left: 104px;                  /* Back button (48px) + its width (44px) + a gap */
+  padding: 0;
+  cursor: pointer;
+  font: inherit;
+}
+
+/* sound on: speaker with waves. Muted: speaker with a cross. */
+.sound-button__cross { display: none; }
+.sound-button.is-muted .sound-button__waves { display: none; }
+.sound-button.is-muted .sound-button__cross { display: inline; }

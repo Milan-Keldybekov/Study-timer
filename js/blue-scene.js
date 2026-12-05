@@ -116,5 +116,14 @@
     requestAnimationFrame(frame);
     canvas.classList.add('is-ready');      // fade the canvas in over the CSS picture
   };
-  image.src = IMAGE_URL;
+  // Opened by double-clicking the file? Chrome blocks WebGL from reading the
+  // normal picture then, so load a copy stored as text inside a script.
+  if (location.protocol === 'file:') {
+    const script = document.createElement('script');
+    script.src = 'images/blue-background-data.js';
+    script.onload = () => { image.src = window.BLUE_BACKGROUND_DATA; };
+    document.head.appendChild(script);
+  } else {
+    image.src = IMAGE_URL;
+  }
 })();

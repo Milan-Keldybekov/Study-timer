@@ -15,6 +15,9 @@
     event.preventDefault();                  // don't jump to the page straight away
     if (curtain) return;                     // already going
 
+    // fade the music out while the curtain comes down
+    if (typeof BlueMusic !== 'undefined') BlueMusic.fadeOut(450);
+
     curtain = document.createElement('div');
     curtain.className = 'back-curtain';
     document.body.appendChild(curtain);

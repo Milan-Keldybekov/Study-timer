@@ -29,7 +29,8 @@ html {
 }
 
 /* the Back button is dark here, because the sky behind it is light */
-.back-button {
+.back-button,
+.sound-button {
   z-index: 5;
   color: rgba(25, 27, 38, 0.8);
   border-color: rgba(25, 27, 38, 0.35);
@@ -37,7 +38,9 @@ html {
 }
 
 .back-button:hover,
-.back-button:focus-visible {
+.back-button:focus-visible,
+.sound-button:hover,
+.sound-button:focus-visible {
   color: rgb(15, 16, 24);
   border-color: rgba(25, 27, 38, 0.7);
   background: rgba(255, 255, 255, 0.45);
