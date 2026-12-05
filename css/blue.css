@@ -43,3 +43,115 @@ html {
   background: rgba(255, 255, 255, 0.45);
   box-shadow: 0 0 14px rgba(255, 255, 255, 0.5);
 }
+
+/* =========================================================
+   STUDY TIMER (middle of the screen)
+   Colours come from the picture: misty slate blue, deep navy
+   from the grass, and the pale sky for the button.
+   Each mode has its own shade (set by data-mode in js/timer.js).
+   ========================================================= */
+.timer {
+  /* default colours = Pomodoro */
+  --panel: rgba(44, 52, 74, 0.55);      /* slate blue, see-through */
+  --accent: #2c344a;                    /* text colour on the button */
+
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;                           /* above the birds */
+  width: min(480px, 90vw);
+  box-sizing: border-box;
+  padding: 26px 24px 30px;
+  border-radius: 8px;
+  background: var(--panel);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(6px);           /* blurs the picture behind the panel so the text stays readable */
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 10px 40px rgba(15, 18, 30, 0.35);
+  color: #fff;
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+  text-align: center;
+  transition: background 0.5s;
+}
+
+.timer[data-mode="short"] {
+  --panel: rgba(40, 88, 98, 0.6);       /* misty teal */
+  --accent: #28555f;
+}
+
+.timer[data-mode="long"] {
+  --panel: rgba(22, 26, 56, 0.7);       /* deep navy, like the grass */
+  --accent: #1f2540;
+}
+
+/* ---- the three mode buttons ---- */
+.timer__tabs {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+.timer__tab {
+  padding: 4px 12px;
+  border: none;
+  border-radius: 4px;
+  background: none;
+  color: rgba(255, 255, 255, 0.85);
+  font: inherit;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.timer__tab:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.timer__tab.is-active {
+  background: rgba(0, 0, 0, 0.2);
+  color: #fff;
+  font-weight: bold;
+}
+
+/* ---- the big numbers ---- */
+.timer__display {
+  margin: 14px 0 18px;
+  font-size: clamp(64px, 18vw, 120px);
+  font-weight: bold;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;   /* digits all the same width, so they don't wobble */
+  text-shadow: 0 2px 12px rgba(15, 18, 30, 0.25);
+}
+
+/* pulses while the alarm rings */
+.timer.is-ringing .timer__display {
+  animation: ring-pulse 1s ease-in-out infinite;
+}
+
+@keyframes ring-pulse {
+  50% { opacity: 0.45; }
+}
+
+/* ---- START / PAUSE button ---- */
+.timer__start {
+  width: 200px;
+  padding: 14px 0;
+  border: none;
+  border-radius: 4px;
+  background: #eeedea;                  /* the pale sky colour */
+  color: var(--accent);
+  font: inherit;
+  font-size: 22px;
+  font-weight: bold;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow: 0 6px 0 #c9cbd2;          /* the "thick" bottom edge */
+  transition: color 0.5s;
+}
+
+/* while running, the button looks pressed in */
+.timer__start.is-running {
+  transform: translateY(6px);
+  box-shadow: none;
+}

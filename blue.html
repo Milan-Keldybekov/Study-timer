@@ -25,9 +25,19 @@
     </svg>
   </a>
 
-  <!-- Blue page content goes here -->
+  <!-- The study timer (js/timer.js) -->
+  <main class="timer" id="timer" data-mode="pomodoro">
+    <div class="timer__tabs">
+      <button class="timer__tab is-active" data-mode="pomodoro">Pomodoro</button>
+      <button class="timer__tab" data-mode="short">Short Break</button>
+      <button class="timer__tab" data-mode="long">Long Break</button>
+    </div>
+    <div class="timer__display" id="timer-display">25:00</div>
+    <button class="timer__start" id="timer-start">START</button>
+  </main>
 
   <script src="js/blue-scene.js"></script>
   <script src="js/birds.js"></script>
+  <script src="js/timer.js"></script>
 </body>
 </html>
