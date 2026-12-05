@@ -127,10 +127,6 @@ function flashAndGo(url) {
   }, 260);
 }
 
-document.getElementById('runes-purple').addEventListener('click', () => {
-  sheatheAndOpen('purple.html');
-});
-
 document.getElementById('runes-blue').addEventListener('click', () => {
   sheatheAndOpen('blue.html');
 });

@@ -134,14 +134,14 @@ html {
 
 /* =========================================================
    RUNES
-   One line along the middle of the blade, split in two:
-   purple on the half towards the tip, blue on the half towards the hilt.
+   One line of blue runes along the middle of the whole blade,
+   from just after the point to just before the guard.
    (Positions are in sword-image pixels: blade runs from x=0 to x=1850.)
    ========================================================= */
 .runes {
   position: absolute;
   top: calc(164 * var(--u));     /* box is centred on the blade's middle (y = 219) */
-  width: 32.4%;                  /* 780 image px */
+  width: 65.7%;                  /* 1580 image px */
   height: calc(110 * var(--u));  /* tall box so the glow has room around the blade */
   overflow: hidden;
   white-space: nowrap;
@@ -173,7 +173,7 @@ html {
   transition: filter 0.3s ease;
 }
 
-/* HOVER (or keyboard focus): that half of the runes glows a bit brighter */
+/* HOVER (or keyboard focus): the runes glow a bit brighter */
 .runes:hover .runes__text,
 .runes:focus-visible .runes__text {
   filter: brightness(1.45) saturate(1.2);
@@ -204,21 +204,8 @@ html {
   transition: filter 0.3s ease;
 }
 
-.runes--purple {
-  left: 10.8%;                   /* starts at x = 260, just after the point */
-  --glow: rgba(168, 85, 247, 0.55);
-  color: #f5e6ff;
-  text-shadow:
-    0 0 calc(2 * var(--u)) #fff,
-    0 0 calc(5 * var(--u)) #e9b8ff,
-    0 0 calc(10 * var(--u)) #c084fc,
-    0 0 calc(18 * var(--u)) #a855f7,
-    0 0 calc(30 * var(--u)) #9333ea,
-    0 0 calc(48 * var(--u)) #7e22ce;
-}
-
 .runes--blue {
-  left: 44.1%;                   /* starts at x = 1060, ends just before the guard */
+  left: 10.8%;                   /* starts at x = 260, just after the point; ends just before the guard */
   --glow: rgba(59, 130, 246, 0.55);
   color: #e6f6ff;
   text-shadow:
@@ -228,7 +215,6 @@ html {
     0 0 calc(18 * var(--u)) #3b82f6,
     0 0 calc(30 * var(--u)) #2563eb,
     0 0 calc(48 * var(--u)) #1d4ed8;
-  animation-delay: -1.6s;        /* pulses out of step with the purple half */
 }
 
 @keyframes rune-pulse {
@@ -236,7 +222,7 @@ html {
   50%      { filter: brightness(1.5) saturate(1.4); }
 }
 
-/* Wrapper around both rune rows (same size as the sword) */
+/* Wrapper around the runes (same size as the sword) */
 .runes-glow {
   position: absolute;
   inset: 0;

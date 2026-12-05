@@ -1,5 +1,5 @@
 // =========================================================
-// "Go back" transition (purple and blue pages).
+// "Go back" transition (blue page).
 // Pressing the Back button lets the start page's dark background
 // slide down from the top like a curtain. When it covers the screen
 // we open the start page, which then slides the sword in from the left

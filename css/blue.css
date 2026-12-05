@@ -199,3 +199,169 @@ html {
 @keyframes next-appear {
   from { opacity: 0; transform: translateX(-8px); }
 }
+
+/* =========================================================
+   CUSTOMIZE button (top-right) and the box it opens
+   ========================================================= */
+.customize-button {
+  position: fixed;
+  top: 24px;
+  right: 48px;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 18px;
+  border: 1px solid rgba(25, 27, 38, 0.35);   /* same look as the Back button */
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.25);
+  color: rgba(25, 27, 38, 0.8);
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  cursor: pointer;
+  transition: color 0.25s, border-color 0.25s, background 0.25s, box-shadow 0.25s;
+}
+
+.customize-button:hover,
+.customize-button:focus-visible {
+  color: rgb(15, 16, 24);
+  border-color: rgba(25, 27, 38, 0.7);
+  background: rgba(255, 255, 255, 0.45);
+  box-shadow: 0 0 14px rgba(255, 255, 255, 0.5);
+  outline: none;
+}
+
+.customize-button svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+/* the dark see-through layer behind the box */
+.customize {
+  position: fixed;
+  inset: 0;
+  z-index: 8;                           /* above the timer and buttons */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 18, 30, 0.35);
+  animation: customize-fade 0.2s ease-out;
+}
+
+.customize[hidden] {
+  display: none;
+}
+
+@keyframes customize-fade {
+  from { opacity: 0; }
+}
+
+/* the box itself, in the timer's colours */
+.customize__box {
+  width: min(420px, 90vw);
+  box-sizing: border-box;
+  padding: 26px 28px 28px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(44, 52, 74, 0.82);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  box-shadow: 0 10px 40px rgba(15, 18, 30, 0.45);
+  color: #fff;
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+}
+
+.customize__title {
+  margin: 0;
+  font-size: 20px;
+}
+
+.customize__note {
+  margin: 2px 0 18px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+/* three boxes side by side */
+.customize__fields {
+  display: flex;
+  gap: 12px;
+}
+
+.customize__field {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.customize__field input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px;
+  border: none;
+  border-radius: 4px;
+  background: #eeedea;                  /* the pale sky colour, like START */
+  color: #2c344a;
+  font: inherit;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.customize__field input:focus {
+  outline: 2px solid rgba(255, 255, 255, 0.7);
+  outline-offset: 2px;
+}
+
+/* Reset / Cancel / Save in a row at the bottom */
+.customize__actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 24px;
+}
+
+.customize__link {
+  padding: 6px 8px;
+  border: none;
+  border-radius: 4px;
+  background: none;
+  color: rgba(255, 255, 255, 0.75);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.customize__link:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+#customize-reset {
+  margin-right: auto;                   /* pushes Cancel and Save to the right */
+}
+
+.customize__save {
+  padding: 10px 26px;
+  border: none;
+  border-radius: 4px;
+  background: #eeedea;
+  color: #2c344a;
+  font: inherit;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 4px 0 #c9cbd2;          /* thick bottom edge, like START */
+}
+
+.customize__save:active {
+  transform: translateY(4px);
+  box-shadow: none;
+}

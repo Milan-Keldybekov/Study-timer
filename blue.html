@@ -25,6 +25,43 @@
     </svg>
   </a>
 
+  <!-- Opens the box where you choose the timer lengths -->
+  <button class="customize-button" id="customize-open">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 7h10M18 7h2M4 17h4M12 17h8" />
+      <circle cx="16" cy="7" r="2" />
+      <circle cx="10" cy="17" r="2" />
+    </svg>
+    Customize
+  </button>
+
+  <!-- The "Customize" box (hidden until the button is pressed) -->
+  <div class="customize" id="customize" hidden>
+    <form class="customize__box" id="customize-form">
+      <h2 class="customize__title">Timer lengths</h2>
+      <p class="customize__note">in minutes</p>
+      <div class="customize__fields">
+        <label class="customize__field">
+          Pomodoro
+          <input type="number" id="length-pomodoro" step="1" required>
+        </label>
+        <label class="customize__field">
+          Short Break
+          <input type="number" id="length-short" step="1" required>
+        </label>
+        <label class="customize__field">
+          Long Break
+          <input type="number" id="length-long" step="1" required>
+        </label>
+      </div>
+      <div class="customize__actions">
+        <button type="button" class="customize__link" id="customize-reset">Reset to default</button>
+        <button type="button" class="customize__link" id="customize-cancel">Cancel</button>
+        <button type="submit" class="customize__save">SAVE</button>
+      </div>
+    </form>
+  </div>
+
   <!-- The study timer (js/timer.js) -->
   <main class="timer" id="timer" data-mode="pomodoro">
     <div class="timer__tabs">

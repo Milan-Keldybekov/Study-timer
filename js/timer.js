@@ -6,12 +6,17 @@
 // =========================================================
 
 (() => {
-  // ---- Settings (in minutes) ----
-  const MODES = {
+  // ---- Settings ----
+  // Default lengths in minutes. You can change them on the page with the
+  // "Customize" button; your choice is saved in the browser (localStorage).
+  const DEFAULTS = {
     pomodoro: 25,
     short: 5,
     long: 15,
   };
+  const MIN_MINUTES = 1;
+  const MAX_MINUTES = 180;
+  const MODES = loadLengths();
   const ALARM_SECONDS = 5;
 
   // The order of the steps. After the last one it starts over.
@@ -164,6 +169,74 @@
     timer.classList.remove('is-ringing');
     startButton.textContent = 'START';
   }
+
+  // =========================================================
+  // Customize: choose the length of each timer
+  // =========================================================
+  function loadLengths() {
+    const lengths = { ...DEFAULTS };
+    try {
+      const saved = JSON.parse(localStorage.getItem('timerLengths'));
+      for (const key in lengths) {
+        if (saved && Number.isFinite(saved[key])) lengths[key] = saved[key];
+      }
+    } catch (e) { /* nothing saved yet, or broken: use the defaults */ }
+    return lengths;
+  }
+
+  const customizeButton = document.getElementById('customize-open');
+  const dialog = document.getElementById('customize');
+  const form = document.getElementById('customize-form');
+  const inputs = {
+    pomodoro: document.getElementById('length-pomodoro'),
+    short: document.getElementById('length-short'),
+    long: document.getElementById('length-long'),
+  };
+
+  function openCustomize() {
+    for (const key in inputs) {
+      inputs[key].min = MIN_MINUTES;
+      inputs[key].max = MAX_MINUTES;
+      inputs[key].value = MODES[key];
+    }
+    dialog.hidden = false;
+    inputs.pomodoro.focus();
+  }
+
+  function closeCustomize() {
+    dialog.hidden = true;
+    customizeButton.focus();
+  }
+
+  customizeButton.addEventListener('click', openCustomize);
+  document.getElementById('customize-cancel').addEventListener('click', closeCustomize);
+  document.getElementById('customize-reset').addEventListener('click', () => {
+    for (const key in inputs) inputs[key].value = DEFAULTS[key];
+  });
+  // clicking the dark area around the box, or pressing Esc, closes it
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) closeCustomize();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !dialog.hidden) closeCustomize();
+  });
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();                 // don't reload the page
+    for (const key in inputs) {
+      let minutes = Math.round(Number(inputs[key].value));
+      if (!Number.isFinite(minutes) || minutes < MIN_MINUTES) minutes = MIN_MINUTES;
+      if (minutes > MAX_MINUTES) minutes = MAX_MINUTES;
+      MODES[key] = minutes;
+    }
+    localStorage.setItem('timerLengths', JSON.stringify(MODES));
+    // a running countdown keeps going; otherwise show the new length straight away
+    if (!ticking) {
+      remaining = MODES[mode] * 60;
+      show();
+    }
+    closeCustomize();
+  });
 
   show();
 })();
