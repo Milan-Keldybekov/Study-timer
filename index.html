@@ -14,9 +14,8 @@
 </head>
 <body>
 
-  <!-- Full-screen looping background video.
-       "muted" is required: browsers only autoplay videos without sound. -->
-  <video class="bg-video" src="videos/ashes-background.mp4" autoplay muted loop playsinline></video>
+  <!-- Full-screen animated background: ash and embers drawn by js/ash-background.js -->
+  <canvas class="ash-canvas" id="ash-canvas"></canvas>
   <div class="vignette"></div>
 
   <main class="stage" id="stage">
@@ -25,9 +24,10 @@
     <div class="sword sword--back">
       <img class="sword__img" src="images/sword-horizontal.png" alt="Sword" draggable="false">
 
-      <!-- Runes engraved on the blade: purple above the fuller, blue below it -->
-      <div class="runes runes--purple">ᚠᚢᚦᚨᚱᚲᚷᚹ ᚺᚾᛁᛃᛇᛈᛉᛊ ᛏᛒᛖᛗᛚᛜᛞᛟ ᚠᛁᚱᛖ ᛊᛏᛟᚾᛖ ᚹᛟᛚᚠ ᛗᛟᛟᚾ ᛊᛁᛚᚢᛖᚱ ᚺᚢᚾᛏ ᚠᚢᚦᚨᚱᚲᚷᚹ ᚺᚾᛁᛃᛇᛈᛉᛊ ᛏᛒᛖᛗᛚᛜᛞᛟ ᚠᛁᚱᛖ ᛊᛏᛟᚾᛖ ᚹᛟᛚᚠ ᛗᛟᛟᚾ ᛊᛁᛚᚢᛖᚱ ᚺᚢᚾᛏ</div>
-      <div class="runes runes--blue">ᛟᛞᛜᛚᛗᛖᛒᛏ ᛊᛉᛈᛇᛃᛁᚾᚺ ᚹᚷᚲᚱᚨᚦᚢᚠ ᛁᚲᛖ ᚱᛁᚢᛖᚱ ᛊᛏᚨᚱ ᚾᛁᚷᚺᛏ ᛊᛏᛟᚱᛗ ᚠᚱᛟᛊᛏ ᛟᛞᛜᛚᛗᛖᛒᛏ ᛊᛉᛈᛇᛃᛁᚾᚺ ᚹᚷᚲᚱᚨᚦᚢᚠ ᛁᚲᛖ ᚱᛁᚢᛖᚱ ᛊᛏᚨᚱ ᚾᛁᚷᚺᛏ ᛊᛏᛟᚱᛗ ᚠᚱᛟᛊᛏ</div>
+      <!-- Runes engraved on the blade, side by side along its length:
+           purple on the half towards the tip, blue on the half towards the hilt -->
+      <div class="runes runes--purple">ᚠᚢᚦᚨᚱᚲᚷᚹ ᚺᚾᛁᛃᛇᛈ ᛉᛊᛏᛒᛖᛗ ᚹᛟᛚᚠ ᛗᛟᛟᚾ ᛊᛁᛚᚢᛖᚱ ᚺᚢᚾᛏ ᚠᛁᚱᛖ ᛊᛏᛟᚾᛖ ᛞᚨᚹᚾ ᚱᚢᚾᛖ ᛒᛚᛟᛟᛞ</div>
+      <div class="runes runes--blue">ᛟᛞᛜᛚᛗᛖᛒ ᛏᛊᛉᛈᛇᛃ ᛁᚾᚺᚹᚷᚲ ᛁᚲᛖ ᛊᛏᚨᚱ ᚾᛁᚷᚺᛏ ᚠᚱᛟᛊᛏ ᚱᛁᚢᛖᚱ ᛊᛏᛟᚱᛗ ᛗᛟᛟᚾ ᛊᛟᚢᛚ ᛁᚾᚲ</div>
     </div>
 
     <!-- 2. The sheath (covers the part of the blade that is inside it) -->
@@ -45,6 +45,7 @@
     <p class="hint" id="hint">Grab the hilt and draw the sword &rarr;</p>
   </main>
 
+  <script src="js/ash-background.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

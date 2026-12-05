@@ -3,11 +3,11 @@
    ========================================================= */
 :root {
   --sword-length: 76vw; /* how long the whole sword is on screen            */
-  --mouth-x: 18vw;      /* how far from the left edge the sheath opening is  */
+  --mouth-x: 9vw;       /* how far from the left edge the sheath opening is  */
 }
 
 /* =========================================================
-   PAGE + BACKGROUND VIDEO
+   PAGE + ANIMATED BACKGROUND
    ========================================================= */
 * {
   box-sizing: border-box;
@@ -18,18 +18,27 @@ body {
   margin: 0;
   height: 100%;
   overflow: hidden;           /* no scrollbars */
-  background: #060509;        /* shown for a split second before the video loads */
   user-select: none;          /* stops text from getting highlighted while dragging */
   -webkit-user-select: none;
 }
 
-.bg-video {
+/* The background colour goes ONLY on <html>. If <body> had a background too,
+   it would be painted on top of the ash canvas (z-index: -2) and hide it. */
+html {
+  /* near-black with a few faint patches of smoky haze, like the reference video */
+  background:
+    radial-gradient(ellipse 45% 40% at 70% 30%, rgba(60, 50, 75, 0.18), transparent 70%),
+    radial-gradient(ellipse 50% 45% at 25% 75%, rgba(40, 55, 70, 0.16), transparent 70%),
+    #0b0c0d;
+}
+
+.ash-canvas {
   position: fixed;
   inset: 0;                   /* top, right, bottom, left = 0 → covers the window */
   width: 100%;
   height: 100%;
-  object-fit: cover;          /* fill the screen without stretching (crops edges) */
   z-index: -2;
+  pointer-events: none;
 }
 
 /* soft dark edges around the screen */
@@ -116,56 +125,72 @@ body {
 
 /* =========================================================
    RUNES
-   Two rows on the same face of the blade, one on each side of
-   the groove (fuller) that runs down the middle.
+   One line along the middle of the blade, split in two:
+   purple on the half towards the tip, blue on the half towards the hilt.
+   (Positions are in sword-image pixels: blade runs from x=0 to x=2054.)
    ========================================================= */
 .runes {
   position: absolute;
-  left: 20.9%;                 /* stop before the narrow tip      */
-  width: 53.4%;                /* end just before the crossguard  */
-  height: calc(32 * var(--u));
+  top: calc(151 * var(--u));     /* box is centred on the blade's middle (y = 211) */
+  width: 31.4%;                  /* 840 image px */
+  height: calc(120 * var(--u));  /* tall box so the glow has room around the blade */
   overflow: hidden;
   white-space: nowrap;
   font-family: "Noto Sans Runic", "Segoe UI Historic", "Segoe UI Symbol", sans-serif;
-  font-size: calc(27 * var(--u));
-  line-height: calc(32 * var(--u));
-  letter-spacing: calc(6 * var(--u));
+  font-size: calc(40 * var(--u));
+  line-height: calc(120 * var(--u));
+  letter-spacing: calc(7 * var(--u));
   /* fade the runes in/out at both ends */
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
-  /* runes glow brighter the further the sword is drawn */
-  opacity: calc(0.55 + 0.45 * var(--progress));
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  /* bright even in the sheath, a little brighter when fully drawn */
+  opacity: calc(0.8 + 0.2 * var(--progress));
   animation: rune-pulse 3.2s ease-in-out infinite;
 }
 
+/* coloured light that spills onto the blade around the runes */
+.runes::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: calc(90 * var(--u));
+  transform: translateY(-50%);
+  z-index: -1;
+  background: radial-gradient(closest-side, var(--glow), transparent);
+}
+
 .runes--purple {
-  top: calc(166 * var(--u));
-  transform: rotate(-0.4deg);  /* follows the blade's slight taper */
-  color: #e4c8ff;
+  left: 11.2%;                   /* starts at x = 300, just before the tip narrows */
+  --glow: rgba(168, 85, 247, 0.55);
+  color: #f5e6ff;
   text-shadow:
-    0 0 calc(1 * var(--u)) #6b21a8,
-    0 0 calc(4 * var(--u)) #c084fc,
-    0 0 calc(10 * var(--u)) #a855f7,
-    0 0 calc(18 * var(--u)) #9333ea,
-    0 0 calc(30 * var(--u)) #7e22ce;
+    0 0 calc(2 * var(--u)) #fff,
+    0 0 calc(5 * var(--u)) #e9b8ff,
+    0 0 calc(10 * var(--u)) #c084fc,
+    0 0 calc(18 * var(--u)) #a855f7,
+    0 0 calc(30 * var(--u)) #9333ea,
+    0 0 calc(48 * var(--u)) #7e22ce;
 }
 
 .runes--blue {
-  top: calc(217 * var(--u));
-  transform: rotate(0.32deg);
-  color: #c7ecff;
+  left: 43.3%;                   /* starts at x = 1160, ends just before the guard */
+  --glow: rgba(59, 130, 246, 0.55);
+  color: #e6f6ff;
   text-shadow:
-    0 0 calc(1 * var(--u)) #1e3a8a,
-    0 0 calc(4 * var(--u)) #38bdf8,
-    0 0 calc(10 * var(--u)) #3b82f6,
-    0 0 calc(18 * var(--u)) #2563eb,
-    0 0 calc(30 * var(--u)) #1d4ed8;
-  animation-delay: -1.6s;      /* pulses out of step with the purple row */
+    0 0 calc(2 * var(--u)) #fff,
+    0 0 calc(5 * var(--u)) #b3e5ff,
+    0 0 calc(10 * var(--u)) #38bdf8,
+    0 0 calc(18 * var(--u)) #3b82f6,
+    0 0 calc(30 * var(--u)) #2563eb,
+    0 0 calc(48 * var(--u)) #1d4ed8;
+  animation-delay: -1.6s;        /* pulses out of step with the purple half */
 }
 
 @keyframes rune-pulse {
-  0%, 100% { filter: brightness(1); }
-  50%      { filter: brightness(1.35); }
+  0%, 100% { filter: brightness(1.1) saturate(1.2); }
+  50%      { filter: brightness(1.5) saturate(1.4); }
 }
 
 /* fully drawn: runes flare up */
