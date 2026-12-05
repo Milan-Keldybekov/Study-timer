@@ -6,6 +6,8 @@
 // "shader") decides which pixel of the picture to show. In the grass
 // area it picks a pixel slightly to the left or right, by an amount
 // that moves like waves of wind — so the grass appears to bend.
+// The trees work the same way: wherever the picture is darker than the
+// sky (= a tree), the crowns drift gently while the trunks stay put.
 // =========================================================
 
 (() => {
@@ -18,6 +20,8 @@
   const WIND_STRENGTH = 7.0;     // how far the grass tips sway (in picture pixels)
   const GRASS_TOP = 1345.0;      // y in the picture where the swaying starts (above = still)
   const GRASS_FULL = 1420.0;     // y where the sway reaches full strength (the grass tips)
+  const TREE_STRENGTH = 5.0;     // how far the treetops sway (in picture pixels)
+  const TREE_HEIGHT = 800.0;     // how far above the ground the sway reaches full strength
 
   // ---- The shaders (small programs that run on the graphics card) ----
   const vertexSource = `
@@ -34,6 +38,23 @@
     uniform float windStrength;
     uniform float grassTop;
     uniform float grassFull;
+    uniform float treeStrength;
+    uniform float treeHeight;
+
+    // How much of a tree is around this spot: 0 = open sky, 1 = tree.
+    // Trees are darker than the sky. It looks at a small patch (5 x 5 spots)
+    // instead of one pixel, so the result is soft and the edges don't tear.
+    float treeAmount(vec2 p) {
+      float amount = 0.0;
+      for (int i = -2; i <= 2; i++) {
+        for (int j = -2; j <= 2; j++) {
+          vec2 spot = p + vec2(float(i), float(j)) * 9.0;
+          float light = dot(texture2D(picture, spot / imageSize).rgb, vec3(0.299, 0.587, 0.114));
+          amount += smoothstep(0.89, 0.55, light);   // sky (0.91) = 0, misty trees = half, dark trees = 1
+        }
+      }
+      return amount / 25.0;
+    }
 
     void main() {
       // "object-fit: cover": scale the picture to fill the screen, centred
@@ -55,6 +76,15 @@
                  + 0.3 * sin(p.x * 0.013 - time * 2.7 + p.y * 0.015)
                  + 0.1 * sin(p.x * 0.031 - time * 4.1);
       p.x += sway * gust * wave * windStrength;
+
+      // trees: only above the ground, more the higher up (trunks stay planted)
+      float height = smoothstep(grassTop, grassTop - treeHeight, p.y);
+      if (height > 0.0) {
+        float drift = 0.7 * sin(time * 0.8 + p.x * 0.0015)             // slow lean, the whole crown
+                    + 0.3 * sin(time * 2.1 + p.x * 0.011 + p.y * 0.017); // small flutter of the branches
+        float treeGust = 0.6 + 0.4 * sin(p.x * 0.0009 - time * 0.45);
+        p.x += treeAmount(p) * height * height * drift * treeGust * treeStrength;
+      }
 
       gl_FragColor = texture2D(picture, p / imageSize);
     }
@@ -85,6 +115,8 @@
   gl.uniform1f(loc('windStrength'), WIND_STRENGTH);
   gl.uniform1f(loc('grassTop'), GRASS_TOP);
   gl.uniform1f(loc('grassFull'), GRASS_FULL);
+  gl.uniform1f(loc('treeStrength'), TREE_STRENGTH);
+  gl.uniform1f(loc('treeHeight'), TREE_HEIGHT);
 
   function resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
