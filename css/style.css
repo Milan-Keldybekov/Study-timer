@@ -69,6 +69,7 @@ html {
   top: 50%;
   width: 0;
   height: 0;
+  z-index: 1;                 /* the smoke (z-index 2) floats above this */
 }
 
 /* =========================================================
@@ -120,7 +121,7 @@ html {
   height: calc(136 * var(--u));
   z-index: 2;
   filter: brightness(0.9) drop-shadow(0 calc(12 * var(--u)) calc(16 * var(--u)) rgba(0, 0, 0, 0.6));
-  pointer-events: none;
+  /* the sheath catches the mouse, so runes still inside it can't be clicked */
 }
 
 /* =========================================================
@@ -146,6 +147,39 @@ html {
   /* bright even in the sheath, a little brighter when fully drawn */
   opacity: calc(0.8 + 0.2 * var(--progress));
   animation: rune-pulse 3.2s ease-in-out infinite;
+
+  /* the runes are <button>s: remove the browser's default button look */
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+  pointer-events: auto;          /* clickable (the sword around them is not) */
+  outline: none;
+}
+
+/* the rune text itself — this is what brightens on hover */
+.runes__text {
+  display: inline-block;
+  transition: filter 0.3s ease;
+}
+
+/* HOVER (or keyboard focus): that half of the runes glows a bit brighter */
+.runes:hover .runes__text,
+.runes:focus-visible .runes__text {
+  filter: brightness(1.45) saturate(1.2);
+}
+
+.runes:hover::before,
+.runes:focus-visible::before {
+  filter: brightness(1.6);
+}
+
+/* PRESSED: a quick extra-bright flash while the mouse button is down */
+.runes:active .runes__text {
+  filter: brightness(1.9) saturate(1.3);
+  transition-duration: 0.05s;
 }
 
 /* coloured light that spills onto the blade around the runes */
@@ -159,6 +193,7 @@ html {
   transform: translateY(-50%);
   z-index: -1;
   background: radial-gradient(closest-side, var(--glow), transparent);
+  transition: filter 0.3s ease;
 }
 
 .runes--purple {
@@ -224,6 +259,62 @@ html {
 }
 
 /* =========================================================
+   SMOKE OVER THE WHOLE SCREEN (in front of the sword too)
+   Two seamless smoke pictures slide across the screen at different
+   speeds and directions, so the smoke seems to swirl. Kept very faint.
+   ========================================================= */
+.smoke {
+  /*display: none;          /* EXPERIMENT: smoke switched off — delete this line to bring it back */
+  position: fixed;
+  inset: 0;                  /* covers the whole window */
+  z-index: 2;
+  pointer-events: none;      /* clicks go straight through to the sword */
+  mix-blend-mode: screen;    /* can only lighten → runes are never dimmed */
+}
+
+.smoke::before,
+.smoke::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-repeat: repeat;
+}
+
+/* big soft clouds, drifting slowly to the right */
+.smoke::before {
+  background-image: url("../images/smoke-clouds.png");
+  background-size: 120vw 60vw;
+  opacity: 0.012;
+  animation: smoke-drift-right 90s linear infinite;
+}
+
+/* finer wisps, drifting left and slightly up, gently fading in and out */
+.smoke::after {
+  background-image: url("../images/smoke-wisps.png");
+  background-size: 80vw 40vw;
+  opacity: 0.02;
+  animation:
+    smoke-drift-left 55s linear infinite,
+    smoke-breathe 11s ease-in-out infinite;
+}
+
+/* moving by exactly one picture-width makes the loop seamless */
+@keyframes smoke-drift-right {
+  from { background-position: 0 0; }
+  to   { background-position: 120vw 0; }
+}
+
+@keyframes smoke-drift-left {
+  from { background-position: 0 0; }
+  to   { background-position: -80vw -40vw; }
+}
+
+@keyframes smoke-breathe {
+  0%, 100% { opacity: 0.012; }
+  50%      { opacity: 0.025; }
+}
+
+/* =========================================================
    GRIP (invisible handle you grab) + HINT TEXT
    ========================================================= */
 .grip {
@@ -252,8 +343,8 @@ html {
   font-family: Georgia, "Times New Roman", serif;
   font-size: clamp(13px, 1.1vw, 20px);
   letter-spacing: 0.12em;
-  color: rgba(226, 214, 255, 0.75);
-  text-shadow: 0 0 8px rgba(168, 85, 247, 0.6);
+  color: #ffffff;
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.35);
   animation: hint-fade 2.4s ease-in-out infinite;
   transition: opacity 0.6s;
 }

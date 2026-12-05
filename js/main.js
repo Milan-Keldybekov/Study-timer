@@ -69,6 +69,16 @@ function stopDragging() {
 grip.addEventListener('pointerup', stopDragging);
 grip.addEventListener('pointercancel', stopDragging);
 
+// ---- Rune buttons ----
+// Put whatever each button should do inside these functions.
+document.getElementById('runes-purple').addEventListener('click', () => {
+  console.log('Purple runes pressed');
+});
+
+document.getElementById('runes-blue').addEventListener('click', () => {
+  console.log('Blue runes pressed');
+});
+
 // Keep the sword in the right place when the window is resized
 window.addEventListener('resize', render);
 

@@ -28,8 +28,13 @@
            purple on the half towards the tip, blue on the half towards the hilt -->
       <!-- Wrapper used for the bright "flare" when the sword starts moving -->
       <div class="runes-glow" id="runes-glow">
-        <div class="runes runes--purple">ᚠᚢᚦᚨᚱᚲᚷᚹ ᚺᚾᛁᛃᛇᛈ ᛉᛊᛏᛒᛖᛗ ᚹᛟᛚᚠ ᛗᛟᛟᚾ ᛊᛁᛚᚢᛖᚱ ᚺᚢᚾᛏ ᚠᛁᚱᛖ ᛊᛏᛟᚾᛖ ᛞᚨᚹᚾ ᚱᚢᚾᛖ ᛒᛚᛟᛟᛞ</div>
-        <div class="runes runes--blue">ᛟᛞᛜᛚᛗᛖᛒ ᛏᛊᛉᛈᛇᛃ ᛁᚾᚺᚹᚷᚲ ᛁᚲᛖ ᛊᛏᚨᚱ ᚾᛁᚷᚺᛏ ᚠᚱᛟᛊᛏ ᚱᛁᚢᛖᚱ ᛊᛏᛟᚱᛗ ᛗᛟᛟᚾ ᛊᛟᚢᛚ ᛁᚾᚲ</div>
+        <!-- Each rune half is a button. The <span> inside is what brightens on hover. -->
+        <button type="button" class="runes runes--purple" id="runes-purple" aria-label="Purple runes">
+          <span class="runes__text">ᚠᚢᚦᚨᚱᚲᚷᚹ ᚺᚾᛁᛃᛇᛈ ᛉᛊᛏᛒᛖᛗ ᚹᛟᛚᚠ ᛗᛟᛟᚾ ᛊᛁᛚᚢᛖᚱ ᚺᚢᚾᛏ ᚠᛁᚱᛖ ᛊᛏᛟᚾᛖ ᛞᚨᚹᚾ ᚱᚢᚾᛖ ᛒᛚᛟᛟᛞ</span>
+        </button>
+        <button type="button" class="runes runes--blue" id="runes-blue" aria-label="Blue runes">
+          <span class="runes__text">ᛟᛞᛜᛚᛗᛖᛒ ᛏᛊᛉᛈᛇᛃ ᛁᚾᚺᚹᚷᚲ ᛁᚲᛖ ᛊᛏᚨᚱ ᚾᛁᚷᚺᛏ ᚠᚱᛟᛊᛏ ᚱᛁᚢᛖᚱ ᛊᛏᛟᚱᛗ ᛗᛟᛟᚾ ᛊᛟᚢᛚ ᛁᚾᚲ</span>
+        </button>
       </div>
     </div>
 
@@ -47,6 +52,10 @@
 
     <p class="hint" id="hint">Grab the hilt and draw the sword &rarr;</p>
   </main>
+
+  <!-- Thin drifting smoke in FRONT of the sword. It uses a "screen" blend,
+       which only lightens, so the glowing runes shine straight through it. -->
+  <div class="smoke" aria-hidden="true"></div>
 
   <script src="js/ash-background.js"></script>
   <script src="js/main.js"></script>
