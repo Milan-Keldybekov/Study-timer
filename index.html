@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Timer</title>
+
+  <!-- Font that contains rune characters (ᚠ ᚢ ᚦ ...) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Runic&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Full-screen looping background video.
+       "muted" is required: browsers only autoplay videos without sound. -->
+  <video class="bg-video" src="videos/ashes-background.mp4" autoplay muted loop playsinline></video>
+  <div class="vignette"></div>
+
+  <main class="stage" id="stage">
+
+    <!-- 1. The sword (behind the sheath). This copy shows the blade + runes. -->
+    <div class="sword sword--back">
+      <img class="sword__img" src="images/sword-horizontal.png" alt="Sword" draggable="false">
+
+      <!-- Runes engraved on the blade: purple above the fuller, blue below it -->
+      <div class="runes runes--purple">ᚠᚢᚦᚨᚱᚲᚷᚹ ᚺᚾᛁᛃᛇᛈᛉᛊ ᛏᛒᛖᛗᛚᛜᛞᛟ ᚠᛁᚱᛖ ᛊᛏᛟᚾᛖ ᚹᛟᛚᚠ ᛗᛟᛟᚾ ᛊᛁᛚᚢᛖᚱ ᚺᚢᚾᛏ ᚠᚢᚦᚨᚱᚲᚷᚹ ᚺᚾᛁᛃᛇᛈᛉᛊ ᛏᛒᛖᛗᛚᛜᛞᛟ ᚠᛁᚱᛖ ᛊᛏᛟᚾᛖ ᚹᛟᛚᚠ ᛗᛟᛟᚾ ᛊᛁᛚᚢᛖᚱ ᚺᚢᚾᛏ</div>
+      <div class="runes runes--blue">ᛟᛞᛜᛚᛗᛖᛒᛏ ᛊᛉᛈᛇᛃᛁᚾᚺ ᚹᚷᚲᚱᚨᚦᚢᚠ ᛁᚲᛖ ᚱᛁᚢᛖᚱ ᛊᛏᚨᚱ ᚾᛁᚷᚺᛏ ᛊᛏᛟᚱᛗ ᚠᚱᛟᛊᛏ ᛟᛞᛜᛚᛗᛖᛒᛏ ᛊᛉᛈᛇᛃᛁᚾᚺ ᚹᚷᚲᚱᚨᚦᚢᚠ ᛁᚲᛖ ᚱᛁᚢᛖᚱ ᛊᛏᚨᚱ ᚾᛁᚷᚺᛏ ᛊᛏᛟᚱᛗ ᚠᚱᛟᛊᛏ</div>
+    </div>
+
+    <!-- 2. The sheath (covers the part of the blade that is inside it) -->
+    <img class="sheath" src="images/sheath-horizontal.png" alt="Sheath" draggable="false">
+
+    <!-- 3. A second copy of the sword, cut so only the hilt and crossguard show.
+            It sits ON TOP of the sheath so the guard prongs aren't hidden. -->
+    <div class="sword sword--front">
+      <img class="sword__img" src="images/sword-horizontal.png" alt="" draggable="false">
+    </div>
+
+    <!-- Invisible area over the handle that you grab with the mouse -->
+    <div class="grip" id="grip" aria-label="Drag the handle to draw the sword"></div>
+
+    <p class="hint" id="hint">Grab the hilt and draw the sword &rarr;</p>
+  </main>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

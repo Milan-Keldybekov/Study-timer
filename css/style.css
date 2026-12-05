@@ -1,0 +1,220 @@
+/* =========================================================
+   SETTINGS — change these two numbers to move / resize the sword
+   ========================================================= */
+:root {
+  --sword-length: 76vw; /* how long the whole sword is on screen            */
+  --mouth-x: 18vw;      /* how far from the left edge the sheath opening is  */
+}
+
+/* =========================================================
+   PAGE + BACKGROUND VIDEO
+   ========================================================= */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;           /* no scrollbars */
+  background: #060509;        /* shown for a split second before the video loads */
+  user-select: none;          /* stops text from getting highlighted while dragging */
+  -webkit-user-select: none;
+}
+
+.bg-video {
+  position: fixed;
+  inset: 0;                   /* top, right, bottom, left = 0 → covers the window */
+  width: 100%;
+  height: 100%;
+  object-fit: cover;          /* fill the screen without stretching (crops edges) */
+  z-index: -2;
+}
+
+/* soft dark edges around the screen */
+.vignette {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 40% 50%, transparent 40%, rgba(0, 0, 0, 0.65) 100%);
+}
+
+/* =========================================================
+   THE STAGE
+   A zero-size box placed exactly at the sheath opening.
+   Everything else is positioned relative to this point.
+
+   --u = 1 pixel of the original sword image (2679px long),
+   so all numbers below are measured from the image itself.
+   --pull is set by JavaScript while you drag.
+   ========================================================= */
+.stage {
+  --u: calc(var(--sword-length) / 2679);
+  --pull: 0px;
+  --progress: 0;              /* 0 = in the sheath, 1 = fully drawn */
+
+  position: fixed;
+  left: var(--mouth-x);
+  top: 50%;
+  width: 0;
+  height: 0;
+}
+
+/* =========================================================
+   SWORD
+   ========================================================= */
+.sword {
+  position: absolute;
+  /* in the image, the crossguard ends at x = 2058 → put that at the sheath opening */
+  left: calc(-2058 * var(--u));
+  /* the blade's centre line is at y = 212 in the image */
+  top: calc(-212 * var(--u));
+  width: calc(2679 * var(--u));
+  height: calc(423 * var(--u));
+  transform: translateX(var(--pull));   /* JavaScript slides the sword with this */
+  pointer-events: none;
+}
+
+.sword__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: brightness(0.85) contrast(1.05);  /* tone the photo down for the dark scene */
+}
+
+/* back copy: sits behind the sheath */
+.sword--back {
+  z-index: 1;
+}
+
+/* front copy: sits above the sheath, but the blade is cut out of it
+   (clip-path keeps everything except a notch where the blade is),
+   so only the hilt and the crossguard prongs show on top. */
+.sword--front {
+  z-index: 3;
+  clip-path: polygon(
+    0 0, 100% 0, 100% 100%, 0 100%,
+    0 64.1%, 76.5% 64.1%, 76.5% 37.1%, 0 37.1%
+  );
+}
+
+/* =========================================================
+   SHEATH
+   ========================================================= */
+.sheath {
+  position: absolute;
+  left: calc(-2286 * var(--u));   /* its right end (the opening) sits at the stage point */
+  top: calc(-72.5 * var(--u));
+  width: calc(2286 * var(--u));
+  height: calc(145 * var(--u));
+  z-index: 2;
+  filter: brightness(0.9) drop-shadow(0 calc(12 * var(--u)) calc(16 * var(--u)) rgba(0, 0, 0, 0.6));
+  pointer-events: none;
+}
+
+/* =========================================================
+   RUNES
+   Two rows on the same face of the blade, one on each side of
+   the groove (fuller) that runs down the middle.
+   ========================================================= */
+.runes {
+  position: absolute;
+  left: 20.9%;                 /* stop before the narrow tip      */
+  width: 53.4%;                /* end just before the crossguard  */
+  height: calc(32 * var(--u));
+  overflow: hidden;
+  white-space: nowrap;
+  font-family: "Noto Sans Runic", "Segoe UI Historic", "Segoe UI Symbol", sans-serif;
+  font-size: calc(27 * var(--u));
+  line-height: calc(32 * var(--u));
+  letter-spacing: calc(6 * var(--u));
+  /* fade the runes in/out at both ends */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  /* runes glow brighter the further the sword is drawn */
+  opacity: calc(0.55 + 0.45 * var(--progress));
+  animation: rune-pulse 3.2s ease-in-out infinite;
+}
+
+.runes--purple {
+  top: calc(166 * var(--u));
+  transform: rotate(-0.4deg);  /* follows the blade's slight taper */
+  color: #e4c8ff;
+  text-shadow:
+    0 0 calc(1 * var(--u)) #6b21a8,
+    0 0 calc(4 * var(--u)) #c084fc,
+    0 0 calc(10 * var(--u)) #a855f7,
+    0 0 calc(18 * var(--u)) #9333ea,
+    0 0 calc(30 * var(--u)) #7e22ce;
+}
+
+.runes--blue {
+  top: calc(217 * var(--u));
+  transform: rotate(0.32deg);
+  color: #c7ecff;
+  text-shadow:
+    0 0 calc(1 * var(--u)) #1e3a8a,
+    0 0 calc(4 * var(--u)) #38bdf8,
+    0 0 calc(10 * var(--u)) #3b82f6,
+    0 0 calc(18 * var(--u)) #2563eb,
+    0 0 calc(30 * var(--u)) #1d4ed8;
+  animation-delay: -1.6s;      /* pulses out of step with the purple row */
+}
+
+@keyframes rune-pulse {
+  0%, 100% { filter: brightness(1); }
+  50%      { filter: brightness(1.35); }
+}
+
+/* fully drawn: runes flare up */
+.stage.is-drawn .runes {
+  animation-duration: 1.6s;
+}
+
+/* =========================================================
+   GRIP (invisible handle you grab) + HINT TEXT
+   ========================================================= */
+.grip {
+  position: absolute;
+  left: calc(-18 * var(--u));
+  top: calc(-112 * var(--u));
+  width: calc(640 * var(--u));
+  height: calc(224 * var(--u));
+  z-index: 4;
+  transform: translateX(var(--pull));
+  cursor: grab;
+  touch-action: none;          /* lets touch screens drag instead of scroll */
+}
+
+.stage.is-dragging .grip,
+.stage.is-dragging {
+  cursor: grabbing;
+}
+
+.hint {
+  position: absolute;
+  left: 0;
+  top: calc(230 * var(--u));
+  margin: 0;
+  white-space: nowrap;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(13px, 1.1vw, 20px);
+  letter-spacing: 0.12em;
+  color: rgba(226, 214, 255, 0.75);
+  text-shadow: 0 0 8px rgba(168, 85, 247, 0.6);
+  animation: hint-fade 2.4s ease-in-out infinite;
+  transition: opacity 0.6s;
+}
+
+@keyframes hint-fade {
+  0%, 100% { opacity: 0.35; }
+  50%      { opacity: 0.9; }
+}
+
+/* hide the hint once the user has started dragging */
+.stage.has-dragged .hint {
+  animation: none;
+  opacity: 0;
+}
