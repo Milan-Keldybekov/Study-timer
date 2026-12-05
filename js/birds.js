@@ -56,6 +56,7 @@
         flapPhase: random(0, Math.PI * 2),
         flapRate: random(9, 12),                         // wing beats (radians per second)
         gliding: false,
+        flapAmount: 1,                                   // 1 = full wing beats, 0 = wings still (gliding)
         switchAt: random(0.8, 2.5),                      // seconds until flap/glide changes
         bobPhase: random(0, Math.PI * 2),
         alpha: 0.9 - distance * 0.35,                    // far birds fade into the haze
@@ -63,44 +64,53 @@
     }
   }
 
-  // ---- Draw one bird, seen from below with wings spread (the classic "M" shape) ----
-  // b.size is the wingspan. The wing tips beat up and down.
+  // ---- Draw one bird, seen from the side/below with wings spread ----
+  // b.size is the wingspan. Each wing has two parts, like a real bird:
+  // the inner "arm" (shoulder to wrist) and the outer "hand" (wrist to tip).
+  // The hand moves a little later than the arm, which makes the beat look
+  // soft and bendy instead of stiff.
   function drawBird(b) {
     const s = b.size;
-    // +1 = wings up, -1 = wings down. When gliding they stay slightly raised.
-    const lift = b.gliding ? 0.3 : Math.sin(b.flapPhase);
+    const f = b.flapAmount;                    // 1 = flapping, 0 = gliding
+    const ph = b.flapPhase;
+
+    // wing angles in radians (positive = up). Gliding pose: arms slightly up,
+    // tips slightly down — the classic gull shape.
+    const arm = 0.2 * (1 - f) + 0.55 * Math.sin(ph) * f;
+    const hand = arm - 0.4 * (1 - f) + 0.5 * Math.sin(ph - 1.1) * f;
 
     ctx.save();
     ctx.translate(b.x, b.y + Math.sin(b.bobPhase) * 2 * scale);
     ctx.scale(b.dir, 1);                       // mirror the bird when it flies left
     ctx.fillStyle = `rgba(28, 30, 40, ${b.alpha})`;
 
-    // wings: each one is a curved, tapering shape from the shoulder to the tip
+    const armLength = s * 0.22;
+    const handLength = s * 0.29;
+
     for (const side of [-1, 1]) {
-      const tipX = side * s * 0.5;
-      const tipY = -lift * s * 0.32 + s * 0.04;
-      const elbowX = side * s * 0.2;
-      const elbowY = -lift * s * 0.16 - s * 0.07;
+      const shoulderX = side * s * 0.03;
+      const wristX = shoulderX + side * armLength * Math.cos(arm);
+      const wristY = -armLength * Math.sin(arm);
+      const tipX = wristX + side * handLength * Math.cos(hand);
+      const tipY = wristY - handLength * Math.sin(hand);
+
+      // the wing is thick at the shoulder and tapers to a point at the tip
+      const shoulderThick = s * 0.06;
+      const wristThick = s * 0.05;
       ctx.beginPath();
-      ctx.moveTo(side * s * 0.03, -s * 0.03);                       // shoulder (top)
-      ctx.quadraticCurveTo(elbowX, elbowY - s * 0.03, tipX, tipY);  // top edge to the tip
-      ctx.quadraticCurveTo(elbowX, elbowY + s * 0.09, side * s * 0.03, s * 0.05); // bottom edge back
+      ctx.moveTo(shoulderX, -shoulderThick / 2);                                // top edge
+      ctx.quadraticCurveTo(wristX, wristY - wristThick / 2, tipX, tipY);
+      ctx.quadraticCurveTo(wristX, wristY + wristThick / 2, shoulderX, shoulderThick / 2); // bottom edge
       ctx.closePath();
       ctx.fill();
     }
 
-    // body: a short slim shape, head pointing the way it flies, small tail behind
+    // body: small and slim, with the head pointing the way it flies
     ctx.beginPath();
-    ctx.ellipse(s * 0.02, 0, s * 0.11, s * 0.045, 0, 0, Math.PI * 2);
+    ctx.ellipse(0, s * 0.005, s * 0.1, s * 0.035, 0, 0, Math.PI * 2);
     ctx.fill();
     ctx.beginPath();
-    ctx.arc(s * 0.13, -s * 0.01, s * 0.035, 0, Math.PI * 2);        // head
-    ctx.fill();
-    ctx.beginPath();                                                 // tail
-    ctx.moveTo(-s * 0.07, 0);
-    ctx.lineTo(-s * 0.18, -s * 0.04);
-    ctx.lineTo(-s * 0.18, s * 0.05);
-    ctx.closePath();
+    ctx.arc(s * 0.1, -s * 0.005, s * 0.028, 0, Math.PI * 2);
     ctx.fill();
 
     ctx.restore();
@@ -129,7 +139,10 @@
         b.gliding = !b.gliding;
         b.switchAt = b.gliding ? random(0.5, 1.4) : random(1, 2.8);
       }
-      if (!b.gliding) b.flapPhase += b.flapRate * dt;
+      // ease the wing beat in and out instead of switching it on/off at once
+      const target = b.gliding ? 0 : 1;
+      b.flapAmount += (target - b.flapAmount) * Math.min(1, dt * 3);
+      b.flapPhase += b.flapRate * dt * (0.4 + 0.6 * b.flapAmount);
 
       drawBird(b);
     }
