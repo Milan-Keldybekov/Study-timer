@@ -14,13 +14,18 @@
   };
   const ALARM_SECONDS = 5;
 
+  // The order of the steps. After the last one it starts over.
+  const CYCLE = ['pomodoro', 'short', 'pomodoro', 'short', 'pomodoro', 'long'];
+
   const timer = document.getElementById('timer');
   const display = document.getElementById('timer-display');
   const startButton = document.getElementById('timer-start');
+  const nextButton = document.getElementById('timer-next');
   const tabs = document.querySelectorAll('.timer__tab');
   const pageTitle = document.title;
 
-  let mode = 'pomodoro';
+  let step = 0;                       // where we are in CYCLE
+  let mode = CYCLE[step];
   let remaining = MODES[mode] * 60;   // seconds left
   let endTime = 0;                    // when the countdown reaches 0 (ms)
   let ticking = null;                 // the running interval, or null when paused
@@ -42,6 +47,7 @@
     ticking = setInterval(tick, 200);
     startButton.textContent = 'PAUSE';
     startButton.classList.add('is-running');
+    nextButton.hidden = false;        // the "next step" button appears once started
     show();
   }
 
@@ -70,6 +76,7 @@
     mode = newMode;
     remaining = MODES[mode] * 60;
     timer.dataset.mode = mode;        // the CSS changes the colours by mode
+    nextButton.hidden = true;         // shows again when this step is started
     tabs.forEach((tab) => tab.classList.toggle('is-active', tab.dataset.mode === mode));
     show();
   }
@@ -78,7 +85,22 @@
     if (alarmPlaying) { stopAlarm(); return; }   // first press just silences the alarm
     ticking ? pause() : start();
   });
-  tabs.forEach((tab) => tab.addEventListener('click', () => setMode(tab.dataset.mode)));
+
+  // go to the next step of the cycle, whether the time has run out or not
+  nextButton.addEventListener('click', () => {
+    step = (step + 1) % CYCLE.length;
+    setMode(CYCLE[step]);
+  });
+
+  // picking a mode by hand jumps to the next place in the cycle with that mode
+  tabs.forEach((tab) => tab.addEventListener('click', () => {
+    if (tab.dataset.mode === mode) return;
+    for (let i = 1; i <= CYCLE.length; i++) {
+      const j = (step + i) % CYCLE.length;
+      if (CYCLE[j] === tab.dataset.mode) { step = j; break; }
+    }
+    setMode(tab.dataset.mode);
+  }));
 
   // =========================================================
   // Alarm sound, built from simple tones with the Web Audio API.

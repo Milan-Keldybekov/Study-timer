@@ -33,7 +33,16 @@
       <button class="timer__tab" data-mode="long">Long Break</button>
     </div>
     <div class="timer__display" id="timer-display">25:00</div>
-    <button class="timer__start" id="timer-start">START</button>
+    <div class="timer__controls">
+      <button class="timer__start" id="timer-start">START</button>
+      <!-- "next step" button: appears once the timer has been started -->
+      <button class="timer__next" id="timer-next" aria-label="Next" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 4.5v15l11-7.5z" />
+          <rect x="17.5" y="4.5" width="3" height="15" rx="0.5" />
+        </svg>
+      </button>
+    </div>
   </main>
 
   <script src="js/blue-scene.js"></script>
