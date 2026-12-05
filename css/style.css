@@ -359,3 +359,43 @@ html {
   animation: none;
   opacity: 0;
 }
+
+/* =========================================================
+   SHEATHE → SPARKS → FLASHBANG → NEW PAGE
+   ========================================================= */
+
+/* while the sword is slamming back in, nothing can be dragged or clicked */
+.stage.is-busy,
+.stage.is-busy * {
+  pointer-events: none !important;
+  cursor: default !important;
+}
+
+/* sparks are drawn on this full-screen canvas, above the sword */
+.sparks-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* the white flash: invisible until JavaScript adds .is-flashing */
+.flash {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.flash.is-flashing {
+  animation: flash-in 0.12s ease-out forwards;
+}
+
+@keyframes flash-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
