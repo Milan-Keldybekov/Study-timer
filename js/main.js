@@ -7,8 +7,8 @@ const grip = document.getElementById('grip');
 const swordBack = document.querySelector('.sword--back');
 
 // Numbers measured from the sword image (in image pixels)
-const SWORD_IMAGE_WIDTH = 2679; // full width of sword-horizontal.png
-const BLADE_LENGTH = 2058;      // from the tip to the crossguard
+const SWORD_IMAGE_WIDTH = 2406; // full width of sword-horizontal.png
+const BLADE_LENGTH = 1854;      // from the tip to the crossguard
 const TIP_GAP = 30;             // how far past the sheath the tip ends up
 
 let progress = 0;        // 0 = sheathed, 1 = fully drawn
